@@ -1,267 +1,241 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LifeAssist AI</title>
 
 <style>
-
-/* 🌌 Animated Background */
 body{
     margin:0;
-    font-family:Segoe UI, sans-serif;
-    background: linear-gradient(-45deg,#f4a6c1,#8ecbff,#c6a4ff,#f4a6c1);
-    background-size:400% 400%;
-    animation:gradientMove 15s ease infinite;
-    text-align:center;
-    overflow-x:hidden;
-    transition:0.4s;
+    font-family:'Poppins', sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background: linear-gradient(135deg,#f4b6c2,#a0d8ff,#d5b6ff);
+    background-size:300% 300%;
+    animation: bgMove 12s ease infinite;
 }
 
-@keyframes gradientMove{
-    0%{background-position:0% 50%}
-    50%{background-position:100% 50%}
-    100%{background-position:0% 50%}
-}
-
-/* 🌙 Dark Mode */
-.dark-mode{
-    background: linear-gradient(-45deg,#2c3e50,#4b6cb7,#8e44ad,#2c3e50);
-    color:white;
-}
-
-/* 🌟 Sparkles */
-.sparkle{
-    position:absolute;
-    width:5px;
-    height:5px;
-    background:white;
-    border-radius:50%;
-    opacity:0.6;
-    animation:float 8s linear infinite;
-}
-
-@keyframes float{
-    from{transform:translateY(0);}
-    to{transform:translateY(-900px);}
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
 }
 
 /* Main Card */
 .container{
-    margin:80px auto;
-    max-width:750px;
-    padding:35px;
-    background:white;
+    width:95%;
+    max-width:420px;   /* mobile first */
+    padding:25px;
     border-radius:25px;
-    border:3px solid #c6a4ff;
-    box-shadow:0 15px 30px rgba(0,0,0,0.15);
-    transition:0.4s;
+    background:rgba(255,255,255,0.35);
+    backdrop-filter:blur(20px);
+    box-shadow:0 20px 50px rgba(0,0,0,0.15);
+    border:1px solid rgba(255,255,255,0.4);
 }
 
-.dark-mode .container{
-    background:#2d2d2d;
-    border-color:#8e44ad;
+/* Title */
+h1{
+    text-align:center;
+    font-weight:600;
+    color:#4b3f72;
+    margin-bottom:20px;
 }
 
-/* 🌈 Colorful Domain Buttons */
-.domain-btn{
-    padding:12px 20px;
-    margin:8px;
-    border-radius:25px;
+/* Dropdown */
+select{
+    width:100%;
+    padding:12px;
+    border-radius:20px;
     border:none;
+    margin-bottom:15px;
+    background:rgba(255,255,255,0.8);
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Domain Buttons */
+.buttons{
+    display:flex;
+    gap:8px;
+    margin-bottom:15px;
+}
+
+.buttons button{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:20px;
     color:white;
-    font-weight:bold;
+    font-size:13px;
+    font-weight:600;
     cursor:pointer;
     transition:0.3s;
 }
 
-.health{ background:linear-gradient(45deg,#ff9a9e,#fad0c4); }
-.jobs{ background:linear-gradient(45deg,#a1c4fd,#c2e9fb); }
-.farmer{ background:linear-gradient(45deg,#d4fc79,#96e6a1); }
+.health{background:linear-gradient(45deg,#ff9eb5,#ffb6d9);}
+.jobs{background:linear-gradient(45deg,#74b9ff,#a29bfe);}
+.farmer{background:linear-gradient(45deg,#55efc4,#81ecec);}
 
-.domain-btn:hover{
-    transform:scale(1.08);
+.buttons button:hover{
+    transform:scale(1.05);
 }
 
 /* Input */
-input,select{
-    padding:10px;
-    margin:10px;
-    border-radius:20px;
-    border:2px solid #c6a4ff;
-    width:70%;
-}
-
-/* Response */
-#response{
-    margin-top:20px;
-    padding:15px;
-    border:2px solid #c6a4ff;
-    border-radius:15px;
-    min-height:70px;
-    font-weight:500;
-}
-
-/* Toggle Button */
-.toggle{
-    position:absolute;
-    top:20px;
-    right:20px;
-    padding:8px 15px;
-    border-radius:20px;
+.input-box{
+    width:100%;
+    padding:14px;
+    border-radius:25px;
     border:none;
+    margin-bottom:12px;
+    background:rgba(255,255,255,0.85);
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Submit */
+.submit-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(45deg,#d5b6ff,#a0d8ff);
+    font-weight:600;
     cursor:pointer;
-    background:#fff;
+    transition:0.3s;
 }
 
-.dark-mode .toggle{
-    background:#444;
-    color:white;
+.submit-btn:hover{
+    transform:scale(1.05);
 }
 
-/* Stats */
-.stats{
-    display:flex;
-    justify-content:space-around;
-    margin-top:25px;
-    font-weight:bold;
+/* Output */
+.output{
+    margin-top:15px;
+    min-height:130px;
+    max-height:200px;
+    overflow-y:auto;
+    border-radius:20px;
+    padding:15px;
+    background:rgba(255,255,255,0.75);
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    font-size:13px;
 }
 
-@media(max-width:600px){
-    .container{width:90%;}
+/* Typing Animation */
+.typing span{
+    height:6px;
+    width:6px;
+    background:#555;
+    border-radius:50%;
+    display:inline-block;
+    margin:0 2px;
+    animation:bounce 1.2s infinite;
 }
+.typing span:nth-child(2){animation-delay:0.2s;}
+.typing span:nth-child(3){animation-delay:0.4s;}
 
+@keyframes bounce{
+    0%,80%,100%{transform:scale(0);}
+    40%{transform:scale(1);}
+}
 </style>
 </head>
-<body>
 
-<button class="toggle" onclick="toggleMode()">🌙 Toggle</button>
+<body>
 
 <div class="container">
 
-<h2>🌸 LifeAssist AI</h2>
+<h1>LifeAssist AI</h1>
 
 <select id="language">
-<option value="en">English</option>
-<option value="hi">Hindi</option>
-<option value="te">Telugu</option>
+<option value="english">English</option>
+<option value="hindi">Hindi</option>
+<option value="telugu">Telugu</option>
 </select>
 
-<br>
-
-<button class="domain-btn health" onclick="selectDomain('health')">🏥 Health</button>
-<button class="domain-btn jobs" onclick="selectDomain('jobs')">💼 Jobs</button>
-<button class="domain-btn farmer" onclick="selectDomain('farmer')">🌾 Farmer</button>
-
-<br>
-
-<input type="text" id="userInput" placeholder="Ask your question">
-<br>
-<button onclick="getResponse()">Submit</button>
-<button onclick="startVoice()">🎤 Voice</button>
-
-<div id="response"></div>
-
-<div class="stats">
-<div>Users: <span id="users">0</span>+</div>
-<div>Domains: <span>3</span></div>
-<div>Languages: <span>3</span></div>
+<div class="buttons">
+<button class="health" onclick="setDomain('health')">Health</button>
+<button class="jobs" onclick="setDomain('jobs')">Jobs</button>
+<button class="farmer" onclick="setDomain('farmer')">Farmer</button>
 </div>
+
+<input type="text" id="userInput" class="input-box" placeholder="Ask your question...">
+
+<button class="submit-btn" onclick="getResponse()">Ask AI</button>
+
+<div class="output" id="output"></div>
 
 </div>
 
 <script>
+let currentDomain = "health";
 
-/* 🌟 Sparkles */
-for(let i=0;i<25;i++){
- let s=document.createElement("div");
- s.className="sparkle";
- s.style.left=Math.random()*100+"%";
- s.style.top=Math.random()*100+"%";
- s.style.animationDuration=(5+Math.random()*5)+"s";
- document.body.appendChild(s);
+function setDomain(domain){
+    currentDomain = domain;
 }
 
-/* 🌙 Toggle Mode */
-function toggleMode(){
- document.body.classList.toggle("dark-mode");
-}
-
-let selectedDomain="";
-let lastQuestion="";
-
-/* Domain Selection */
-function selectDomain(d){
- selectedDomain=d;
- document.getElementById("response").innerHTML="Selected: "+d;
-}
-
-/* 🧠 Conversation Memory AI */
 function getResponse(){
+    let input = document.getElementById("userInput").value.toLowerCase();
+    let output = document.getElementById("output");
 
- if(selectedDomain===""){
-  alert("Select domain first!");
-  return;
- }
+    if(input.trim()===""){
+        output.innerHTML="Please enter a question.";
+        return;
+    }
 
- let input=document.getElementById("userInput").value.toLowerCase();
- let lang=document.getElementById("language").value;
- let output="";
+    output.innerHTML += "<p><b>You:</b> "+input+"</p>";
+    output.innerHTML += "<p><b>AI:</b> <span class='typing'><span></span><span></span><span></span></span></p>";
 
- if(input.includes("more") && lastQuestion!==""){
-   output="Earlier you asked about '"+lastQuestion+"'. Here is more guidance on that.";
- }
- else{
-   if(selectedDomain==="health"){
-     output="Maintain healthy habits and regular checkups.";
-   }
-   if(selectedDomain==="jobs"){
-     output="Improve resume and communication skills.";
-   }
-   if(selectedDomain==="farmer"){
-     output="Follow seasonal crop planning.";
-   }
- }
+    setTimeout(()=>{
+        let response = generateResponse(input);
+        typeEffect(response);
+    },1200);
 
- lastQuestion=input;
-
- if(lang==="hi") output="सलाह: "+output;
- if(lang==="te") output="సలహా: "+output;
-
- document.getElementById("response").innerHTML=output;
+    document.getElementById("userInput").value="";
 }
 
-/* 🎤 Voice */
-function startVoice(){
- if(!('webkitSpeechRecognition' in window)){
-  alert("Use Chrome for voice feature.");
-  return;
- }
- const recognition=new webkitSpeechRecognition();
- recognition.lang="en-IN";
- recognition.onresult=function(event){
-  document.getElementById("userInput").value=
-  event.results[0][0].transcript;
- };
- recognition.start();
+function generateResponse(input){
+
+    if(currentDomain==="health"){
+        if(input.includes("fever")) return "Drink fluids, take rest and consult doctor if high temperature persists.";
+        if(input.includes("cold")) return "Steam inhalation and warm fluids can help relieve cold symptoms.";
+        if(input.includes("headache")) return "Stay hydrated, reduce screen time and rest properly.";
+        return "Maintain balanced diet, regular exercise and routine checkups.";
+    }
+
+    if(currentDomain==="jobs"){
+        if(input.includes("resume")) return "Keep resume short, highlight skills, projects and certifications.";
+        if(input.includes("interview")) return "Practice self introduction and prepare technical basics.";
+        if(input.includes("skills")) return "Learn trending skills like AI, Data Analytics and Web Development.";
+        return "Build projects, improve communication and apply consistently.";
+    }
+
+    if(currentDomain==="farmer"){
+        if(input.includes("crop")) return "Select crops based on soil test and seasonal weather conditions.";
+        if(input.includes("fertilizer")) return "Use proper NPK ratio fertilizers after soil testing.";
+        if(input.includes("irrigation")) return "Use drip irrigation for water efficiency.";
+        return "Check weather updates and government agriculture schemes regularly.";
+    }
+
+    return "I'm here to help you.";
 }
 
-/* 📊 Counter */
-function animate(id,target){
- let count=0;
- let interval=setInterval(()=>{
-  count+=Math.ceil(target/50);
-  if(count>=target){
-   count=target;
-   clearInterval(interval);
-  }
-  document.getElementById(id).innerText=count;
- },40);
+function typeEffect(text){
+    let output=document.getElementById("output");
+    output.innerHTML=output.innerHTML.replace(/<span class='typing'>.*?<\/span>/,"");
+
+    let p=document.createElement("p");
+    p.innerHTML="<b>AI:</b> ";
+    output.appendChild(p);
+
+    let i=0;
+    let interval=setInterval(()=>{
+        p.innerHTML+=text.charAt(i);
+        i++;
+        if(i>=text.length) clearInterval(interval);
+    },25);
 }
-
-animate("users",5000);
-
 </script>
 
 </body>
