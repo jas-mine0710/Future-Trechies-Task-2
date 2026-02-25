@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeAssist AI</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+min-height:100vh;
+background: linear-gradient(-45deg,#ff6ec4,#7873f5,#4facfe,#43e97b);
+background-size:400% 400%;
+animation:gradientMove 10s ease infinite;
+display:flex;
+flex-direction:column;
+align-items:center;
+color:white;
+text-align:center;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+header{
+padding:30px 20px 10px;
+}
+
+header h1{
+font-size:32px;
+font-weight:bold;
+animation:fadeIn 2s ease;
+}
+
+header p{
+opacity:0.9;
+font-size:14px;
+margin-top:5px;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(-20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+.voice-btn{
+margin:20px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+font-size:18px;
+cursor:pointer;
+background:rgba(255,255,255,0.2);
+color:white;
+backdrop-filter:blur(10px);
+transition:0.3s;
+box-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+.voice-btn:hover{
+transform:scale(1.1);
+}
+
+.container{
+width:95%;
+max-width:600px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:15px;
+margin:20px 0;
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+padding:25px;
+border-radius:20px;
+cursor:pointer;
+transition:0.4s;
+backdrop-filter:blur(15px);
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+font-size:16px;
+animation:popUp 1s ease;
+}
+
+@keyframes popUp{
+from{opacity:0; transform:scale(0.8);}
+to{opacity:1; transform:scale(1);}
+}
+
+.card:hover{
+transform:translateY(-8px) scale(1.05);
+background:rgba(255,255,255,0.3);
+}
+
+.response{
+width:90%;
+max-width:600px;
+background:rgba(0,0,0,0.3);
+padding:15px;
+border-radius:15px;
+min-height:60px;
+margin-bottom:20px;
+}
+
+.sos{
+background:red;
+padding:15px;
+width:90%;
+max-width:600px;
+border-radius:15px;
+font-weight:bold;
+cursor:pointer;
+margin-bottom:20px;
+transition:0.3s;
+}
+
+.sos:hover{
+transform:scale(1.05);
+}
+
+footer{
+margin-top:auto;
+padding:10px;
+font-size:12px;
+opacity:0.8;
+}
+  .particles{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-1;
+}
+
+.particles span{
+position:absolute;
+display:block;
+width:20px;
+height:20px;
+background:rgba(255,255,255,0.3);
+animation:animate 20s linear infinite;
+bottom:-150px;
+border-radius:50%;
+}
+
+@keyframes animate{
+0%{
+transform:translateY(0) scale(1);
+opacity:1;
+}
+100%{
+transform:translateY(-1000px) scale(0.5);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+<div class="particles"></div>
+<header>
+<h1>🧠 LifeAssist AI</h1>
+<p>Helping Everyone. Even Without Reading.</p>
+</header>
+
+<button class="voice-btn" onclick="startListening()">🎤 Speak Your Problem</button>
+
+<div class="container">
+<div class="card" onclick="ai('health')">🏥 Health</div>
+<div class="card" onclick="ai('job')">💼 Job Help</div>
+<div class="card" onclick="ai('farmer')">🌾 Farmer Support</div>
+<div class="card" onclick="ai('skill')">📚 Skill Learning</div>
+<div class="card" onclick="getLocation()">📍 Nearby Services</div>
+<div class="card" onclick="ai('rights')">⚖️ Rights Info</div>
+</div>
+
+<div class="response" id="response">
+AI response will appear here...
+</div>
+
+<div class="sos" onclick="callEmergency()">🆘 Emergency Help</div>
+
+<footer>
+© 2026 LifeAssist AI | Offline Version
+</footer>
+
+<script>
+
+function ai(type){
+let message="";
+
+switch(type){
+case "health":
+message="Stay hydrated. If serious, visit nearest hospital or call 108 ambulance.";
+break;
+case "job":
+message="Check nearby employment office. Daily wage jobs may be available locally.";
+break;
+case "farmer":
+message="Inspect crop leaves. Use suitable fertilizer. Contact agriculture officer.";
+break;
+case "skill":
+message="You can learn tailoring, plumbing, and computer basics through free tutorials.";
+break;
+case "rights":
+message="You have rights to minimum wages and government welfare schemes.";
+break;
+}
+
+document.getElementById("response").innerText=message;
+}
+
+function callEmergency(){
+alert("Calling Emergency Services...");
+window.location.href="tel:112";
+}
+
+function getLocation(){
+if(navigator.geolocation){
+navigator.geolocation.getCurrentPosition(function(position){
+document.getElementById("response").innerText=
+"Latitude: "+position.coords.latitude+
+"\nLongitude: "+position.coords.longitude;
+});
+}else{
+alert("Geolocation not supported.");
+}
+}
+
+function startListening(){
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if(!SpeechRecognition){
+alert("Voice not supported in this browser.");
+return;
+}
+const recognition = new SpeechRecognition();
+recognition.start();
+
+recognition.onresult = function(event){
+let speech = event.results[0][0].transcript.toLowerCase();
+document.getElementById("response").innerText="You said: "+speech;
+
+if(speech.includes("health")) ai("health");
+else if(speech.includes("job")) ai("job");
+else if(speech.includes("farmer")) ai("farmer");
+else if(speech.includes("skill")) ai("skill");
+else document.getElementById("response").innerText="Sorry, try again.";
+}
+}
+const particlesContainer = document.querySelector('.particles');
+
+for(let i=0; i<25; i++){
+let particle = document.createElement('span');
+particle.style.left = Math.random() * 100 + "vw";
+particle.style.animationDuration = (Math.random() * 10 + 10) + "s";
+particle.style.width = particle.style.height = Math.random() * 15 + 10 + "px";
+particlesContainer.appendChild(particle);
+}
+</script>
+
+</body>
+</html>
